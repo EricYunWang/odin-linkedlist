@@ -10,4 +10,6 @@ ll.append(3);
 // ll.append(5);
 // ll.append(6);
 
+console.log(ll.insertAt(1, 2));
 console.log(ll.toString());
+console.log(ll.getSize());

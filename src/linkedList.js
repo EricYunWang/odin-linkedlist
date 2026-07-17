@@ -124,5 +124,60 @@ export class LinkedList{
         str += ' null';
         return str;
     }
+    insertAt(index, ...values){
+        if(index > this.size || index < 0){
+            throw new RangeError("out of range");
+        }
+        if(this.size === 0){
+            for(const value of values){
+                this.append(value);
+            }
+        }
+        else if(index === 0){
+            const oldHead = this.head;
+            const newHead = new Node();
+            newHead.addValue(values[0]);
+            this.head = newHead;
+            let current = this.head;
+            for(let i = 1; i < values.length; i++){
+                const newNode = new Node();
+                newNode.addValue(values[i]);
+                current.nextNode = newNode;
+                current = newNode;
+                this.size++;
+            }
+            current.nextNode = oldHead;
+            this.size++;
+        }
+        else if(index === this.size){
+            for(const value of values){
+                const newNode = new Node();
+                newNode.addValue(value);
+                this.tail.nextNode = newNode;
+                this.tail = newNode;
+                this.size++;
+            }
+        }
+        else {
+            let start = this.head;
+            for(let i = 0; i < index - 1; i++){
+                start = start.nextNode;
+                
+            }
+            let end = start.nextNode;
+            for(const value of values){
+                const newNode = new Node();
+                newNode.addValue(value);
+                start.nextNode = newNode;
+                start = newNode;
+                this.size++;
+            }
+            start.nextNode = end;
+        }
+
+    }
+    removeAt(index){
+
+    }
 }
 
