@@ -67,5 +67,62 @@ export class LinkedList{
             return current.value;
         }
     }
+    pop(){
+        if(this.head === null){
+            return undefined;
+        }
+        if(this.size === 1){
+            let current = this.head;
+            this.head = null;
+            this.tail = null;
+            this.size = 0;
+            return current.value;
+        }
+        else {
+            let current = this.head;
+            this.head = this.head.nextNode;
+            this.size--;
+            return current.value;
+        }
+    }
+    contains(value){
+        if(this.size === 0){
+            return false;
+        }
+        let current = this.head;
+        for(let i = 0; i < this.size; i++){
+            if(current.value === value){
+                return true;
+            }
+            current = current.nextNode;
+        }
+        return false;
+    }
+    findIndex(value){
+        if(this.size === 0){
+            return -1;
+        }
+        let current = this.head;
+        for(let i = 0; i < this.size; i++){
+            if(current.value === value){
+                return i;
+            }
+            current = current.nextNode;
+        }
+        return -1;        
+    }
+    toString(){
+        if(this.size === 0){
+            return "";
+        }
+        let current = this.head;
+        let str = "";
+        for(let i = 0; i < this.size; i++){
+            str += `( ${current.value} ) -> `;
+            current = current.nextNode;
+        }
+        str += ' null';
+        return str;
+    }
 }
 
