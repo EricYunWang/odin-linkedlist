@@ -162,7 +162,6 @@ export class LinkedList{
             let start = this.head;
             for(let i = 0; i < index - 1; i++){
                 start = start.nextNode;
-                
             }
             let end = start.nextNode;
             for(const value of values){
@@ -177,6 +176,26 @@ export class LinkedList{
 
     }
     removeAt(index){
+        if(index < 0 || index >= this.size){
+            throw new RangeError("out of range");
+        }
+        if(this.size === 1){
+            this.head = null;
+            this.tail = null;
+            this.size = 0;
+        }
+        else if (index === 0){
+            this.head = this.head.nextNode;
+            this.size--;
+        }
+        else {
+            let target = this.head;
+            for(let i = 0; i < index - 1; i++){
+                target = target.nextNode;
+            }
+            target.nextNode = target.nextNode.nextNode;
+            this.size--;
+        }
 
     }
 }
